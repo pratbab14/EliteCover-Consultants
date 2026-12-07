@@ -310,51 +310,143 @@ section{
   box-shadow:0 5px 15px rgba(0,0,0,0.08);
 }
 
-/* TEAM */
 
-.team-container{
-  display:flex;
-  flex-wrap:wrap;
-  gap:25px;
-  justify-content:center;
+/* =========================
+   TEAM SECTION
+========================= */
+
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+
+    align-items: stretch;
 }
 
-.team-card{
-  background:#fff;
-  width:500px;
-  display:flex;
-  align-items:center;
-  gap:20px;
-  padding:20px;
-  border-radius:12px;
-  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+/* TEAM PROFILE CARD */
+
+.team-card {
+    background: #fff;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 20px;
+    margin: 0;
+
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+    position: relative;
 }
 
-.team-card img{
-  width:120px;
-  height:120px;
-  border-radius:10px;
-  object-fit:cover;
+/* TEAM IMAGE */
+
+.team-card img {
+    width: 120px;
+    height: 120px;
+
+    min-width: 120px;
+    flex-shrink: 0;
+
+    border-radius: 10px;
+    object-fit: cover;
 }
 
-.team-info h3{
-  margin-bottom:8px;
+/* TEAM INFORMATION */
+
+.team-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 
-.team-info .position{
-  color:#007acc;
-  font-weight:bold;
+.team-info h3 {
+    margin: 0 0 10px;
+    color: #007acc;
+    font-size: 19px;
 }
 
-/* CONTACT */
-
-.contact-box{
-  background:#fff;
-  padding:30px;
-  border-radius:12px;
-  box-shadow:0 5px 15px rgba(0,0,0,0.08);
-  text-align:center;
+.team-info .position {
+    color: #007acc;
+    font-weight: bold;
+    margin-bottom: 8px;
 }
+
+/* CONTACT CARD - KEEP SEPARATE */
+
+.contact-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+
+    margin: 25px auto;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 768px) {
+
+    .team-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 15px;
+    }
+
+    .team-card {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .team-card img {
+        width: 90px;
+        height: 90px;
+        min-width: 90px;
+    }
+
+    .team-info h3 {
+        font-size: 16px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+
+    .team-card {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .team-card img {
+        width: 75px;
+        height: 75px;
+        min-width: 75px;
+    }
+
+    .team-info h3 {
+        font-size: 15px;
+    }
+}
+
 
 /* FOOTER */
 
